@@ -752,5 +752,12 @@
 	"Text": "Metin",
 	"There is no copied image": "Kopyalanmış görüntü yok",
 	"There is nothing painted": "Boyanmış bir şey yok",
-	"text": "metin"
+	"text": "metin",
+	"Double-clicking them in Finder now opens %0. macOS asks you to confirm the change.": "Finder’da çift tıklamak onları şu an %0 ile açıyor. macOS değişikliği onaylamanı ister.",
+	"Double-clicking them in Finder opens them here. To change it, use Get Info in Finder.": "Finder’da çift tıklamak onları burada açar. Değiştirmek için Finder’da Bilgi Ver’i kullan.",
+	"Double-clicking them in Finder opens them here. Turn it off to go back to %0.": "Finder’da çift tıklamak onları burada açar. %0 uygulamasına dönmek için kapat.",
+	"No app opens them when double-clicked in Finder now.": "Şu anda Finder’da çift tıklandığında onları açan bir uygulama yok.",
+	"Open .bbmodel files with BlockPixel": ".bbmodel dosyalarını BlockPixel ile aç",
+	"macOS did not allow the change": "macOS değişikliğe izin vermedi",
+	"macOS didn't change it. Try again and accept its question, or do it in Finder: select a .bbmodel, ⌘I, Open with, Change All.": "macOS bir şey değiştirmedi. Yeniden deneyip soruyu kabul et ya da Finder’da yap: bir .bbmodel seç, ⌘I, Birlikte Aç, Tümünü Değiştir."
 }

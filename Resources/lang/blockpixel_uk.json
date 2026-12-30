@@ -773,5 +773,12 @@
 	"Text": "Текст",
 	"There is no copied image": "Немає скопійованого зображення",
 	"There is nothing painted": "Нічого не намальовано",
-	"text": "текст"
+	"text": "текст",
+	"Double-clicking them in Finder now opens %0. macOS asks you to confirm the change.": "Зараз подвійне клацання у Finder відкриває їх у %0. macOS попросить підтвердити зміну.",
+	"Double-clicking them in Finder opens them here. To change it, use Get Info in Finder.": "Подвійне клацання у Finder відкриває їх тут. Щоб змінити це, скористайтеся «Інформація» у Finder.",
+	"Double-clicking them in Finder opens them here. Turn it off to go back to %0.": "Подвійне клацання у Finder відкриває їх тут. Вимкніть, щоб повернутися до %0.",
+	"No app opens them when double-clicked in Finder now.": "Зараз жодна програма не відкриває їх подвійним клацанням у Finder.",
+	"Open .bbmodel files with BlockPixel": "Відкривати файли .bbmodel у BlockPixel",
+	"macOS did not allow the change": "macOS не дозволила зміну",
+	"macOS didn't change it. Try again and accept its question, or do it in Finder: select a .bbmodel, ⌘I, Open with, Change All.": "macOS нічого не змінила. Спробуйте ще раз і підтвердьте запит або зробіть це у Finder: виберіть .bbmodel, ⌘I, «Відкривати за допомогою», «Змінити все»."
 }

@@ -4,6 +4,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- Setting to open `.bbmodel` files with BlockPixel when they are double-clicked in Finder.
+
 ## [1.0.0]
 
 First version.

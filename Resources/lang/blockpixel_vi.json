@@ -803,5 +803,12 @@
 	"Text": "Văn bản",
 	"There is no copied image": "Không có hình ảnh nào được sao chép",
 	"There is nothing painted": "Chưa vẽ gì cả",
-	"text": "văn bản"
+	"text": "văn bản",
+	"Double-clicking them in Finder now opens %0. macOS asks you to confirm the change.": "Hiện nhấp đúp trong Finder sẽ mở chúng bằng %0. macOS sẽ yêu cầu bạn xác nhận thay đổi.",
+	"Double-clicking them in Finder opens them here. To change it, use Get Info in Finder.": "Nhấp đúp trong Finder sẽ mở chúng tại đây. Để thay đổi, dùng Lấy thông tin trong Finder.",
+	"Double-clicking them in Finder opens them here. Turn it off to go back to %0.": "Nhấp đúp trong Finder sẽ mở chúng tại đây. Tắt đi để quay lại %0.",
+	"No app opens them when double-clicked in Finder now.": "Hiện không có ứng dụng nào mở chúng khi nhấp đúp trong Finder.",
+	"Open .bbmodel files with BlockPixel": "Mở tệp .bbmodel bằng BlockPixel",
+	"macOS did not allow the change": "macOS không cho phép thay đổi",
+	"macOS didn't change it. Try again and accept its question, or do it in Finder: select a .bbmodel, ⌘I, Open with, Change All.": "macOS chưa thay đổi gì. Hãy thử lại và chấp nhận câu hỏi, hoặc làm trong Finder: chọn một tệp .bbmodel, ⌘I, Mở bằng, Thay đổi tất cả."
 }
