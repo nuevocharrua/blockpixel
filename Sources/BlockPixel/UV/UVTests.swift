@@ -548,7 +548,8 @@ extension SelfTest {
         #if DEBUG
         let sides = 32, limit = 60.0
         #else
-        let sides = 100, limit = 1.5
+        // Tarda cerca de un segundo; el margen es para Mac más lentas u ocupadas. Busca que no se dispare, no medir velocidad.
+        let sides = 100, limit = 6.0
         #endif
         let mesh = shape(.sphere, 64, 64, sides: sides)
         for method in [UVTools.Method.angleBased, .conformal, .smart(angleLimit: 66), .perFace] {
