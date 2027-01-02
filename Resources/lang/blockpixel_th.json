@@ -721,5 +721,12 @@
 	"Text": "ข้อความ",
 	"There is no copied image": "ไม่มีภาพที่คัดลอกไว้",
 	"There is nothing painted": "ยังไม่มีอะไรระบายไว้",
-	"text": "ข้อความ"
+	"text": "ข้อความ",
+	"Double-clicking them in Finder now opens %0. macOS asks you to confirm the change.": "ตอนนี้การคลิกสองครั้งใน Finder จะเปิดด้วย %0 โดย macOS จะขอให้คุณยืนยันการเปลี่ยนแปลง",
+	"Double-clicking them in Finder opens them here. To change it, use Get Info in Finder.": "การคลิกสองครั้งใน Finder จะเปิดที่นี่ หากต้องการเปลี่ยน ให้ใช้ “รับข้อมูล” ใน Finder",
+	"Double-clicking them in Finder opens them here. Turn it off to go back to %0.": "การคลิกสองครั้งใน Finder จะเปิดที่นี่ ปิดตัวเลือกนี้เพื่อกลับไปใช้ %0",
+	"No app opens them when double-clicked in Finder now.": "ตอนนี้ไม่มีแอปใดเปิดไฟล์เหล่านี้เมื่อคลิกสองครั้งใน Finder",
+	"Open .bbmodel files with BlockPixel": "เปิดไฟล์ .bbmodel ด้วย BlockPixel",
+	"macOS did not allow the change": "macOS ไม่อนุญาตให้เปลี่ยน",
+	"macOS didn't change it. Try again and accept its question, or do it in Finder: select a .bbmodel, ⌘I, Open with, Change All.": "macOS ไม่ได้เปลี่ยนให้ ลองอีกครั้งแล้วตอบตกลง หรือทำใน Finder: เลือกไฟล์ .bbmodel กด ⌘I เลือก “เปิดด้วย” แล้ว “เปลี่ยนทั้งหมด”"
 }

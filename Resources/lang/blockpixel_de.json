@@ -724,5 +724,12 @@
 	"Text": "Text",
 	"There is no copied image": "Es ist kein Bild kopiert",
 	"There is nothing painted": "Es ist nichts gemalt",
-	"text": "Text"
+	"text": "Text",
+	"Double-clicking them in Finder now opens %0. macOS asks you to confirm the change.": "Ein Doppelklick im Finder öffnet sie derzeit mit %0. macOS bittet dich, die Änderung zu bestätigen.",
+	"Double-clicking them in Finder opens them here. To change it, use Get Info in Finder.": "Ein Doppelklick im Finder öffnet sie hier. Zum Ändern „Informationen“ im Finder verwenden.",
+	"Double-clicking them in Finder opens them here. Turn it off to go back to %0.": "Ein Doppelklick im Finder öffnet sie hier. Beim Ausschalten übernimmt wieder %0.",
+	"No app opens them when double-clicked in Finder now.": "Zurzeit öffnet keine App sie per Doppelklick im Finder.",
+	"Open .bbmodel files with BlockPixel": ".bbmodel-Dateien mit BlockPixel öffnen",
+	"macOS did not allow the change": "macOS hat die Änderung nicht erlaubt",
+	"macOS didn't change it. Try again and accept its question, or do it in Finder: select a .bbmodel, ⌘I, Open with, Change All.": "macOS hat nichts geändert. Versuche es erneut und bestätige die Frage, oder nutze den Finder: eine .bbmodel auswählen, ⌘I, „Öffnen mit“, „Alle ändern“."
 }

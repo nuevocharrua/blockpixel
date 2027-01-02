@@ -71,7 +71,8 @@ To open it:
 open dist/BlockPixel.app
 ```
 
-To install it, drag it to your Applications folder.
+To install it, drag it to your Applications folder. To open `.bbmodel` files with it when you double-click them, turn on
+*Settings › General › Open .bbmodel files with BlockPixel* and accept the question from macOS.
 
 There are no prebuilt downloads yet. The app is signed only for local use (ad hoc), so a copy moved to another Mac will be
 stopped by Gatekeeper.

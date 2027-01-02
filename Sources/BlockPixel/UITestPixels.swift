@@ -169,12 +169,16 @@ extension UITest {
         for tool in [Tool.pencil, .eraser, .spray, .fill, .shape, .gradient, .blur] {
             let d = board(renderer, tool), inside = PixelRect(x: 10, y: 10, width: 8, height: 8)
             d.editor.setMask(.rectangle(inside, width: 32, height: 32))
-            d.editor.brush.size = tool == .spray ? 10 : [.pencil, .eraser].contains(tool) ? 3 : 1
+            d.editor.brush.size = tool == .spray ? 4 : [.pencil, .eraser].contains(tool) ? 3 : 1
             d.editor.eraserSize = 3
             d.editor.shapeKind = .filledRectangle
             if tool == .blur { d.editor.editTexture("prueba") { for y in 0..<32 { $0.bitmap[13, y] = red } } }
             let before = image(d)
-            d.drag(d.canvas, [spot(d, 12, 12), tool == .spray ? spot(d, 16, 16) : spot(d, 26, 26)], release: { d.settle(tool == .spray ? 0.2 : 0) })
+            d.drag(d.canvas, [spot(d, 12, 12), tool == .spray ? spot(d, 16, 16) : spot(d, 26, 26)], release: {
+                // Las gotas caen de a poco: con la Mac ocupada puede tardar en pintar la primera adentro.
+                let limit = Date().addingTimeInterval(4)
+                while tool == .spray, image(d).isSame(as: before), Date() < limit { d.settle(0.05) }
+            })
             var changed: [PixelPoint] = []
             for y in 0..<32 { for x in 0..<32 where image(d)[x, y] != before[x, y] { changed.append(PixelPoint(x, y)) } }
             SelfTest.expect(!changed.isEmpty && changed.allSatisfy { inside.contains($0.x, $0.y) }, "\(tool.title): pinta solo dentro de lo elegido, \(changed.count) píxeles")

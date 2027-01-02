@@ -548,14 +548,15 @@ extension SelfTest {
         #if DEBUG
         let sides = 32, limit = 60.0
         #else
-        let sides = 100, limit = 1.5
+        // Tarda cerca de un segundo; el margen es para Mac más lentas u ocupadas. Busca que no se dispare, no medir velocidad.
+        let sides = 100, limit = 6.0
         #endif
         let mesh = shape(.sphere, 64, 64, sides: sides)
         for method in [UVTools.Method.angleBased, .conformal, .smart(angleLimit: 66), .perFace] {
             var (project, faces) = scene([node(mesh)], texture: V2(256, 256))
-            let start = Date()
+            let start = workTime
             UVTools.unwrap(&project, faces, method: method)
-            let seconds = Date().timeIntervalSince(start)
+            let seconds = workTime - start
             expect(seconds < limit, "\(mesh.faces.count) caras, \(method): \(seconds) s")
             expect(stretch(project, faces).worst < 1.4 && UVTools.overlapping(project, faces).isEmpty, "malla grande \(method): \(stretch(project, faces))")
         }
@@ -569,12 +570,16 @@ extension SelfTest {
                 for edge in rough.edgeFaces.keys where meridian.contains(edge.a) && meridian.contains(edge.b) { rough.seams[edge] = .divide }
             }
             var (project, faces) = scene([node(rough)], texture: V2(256, 256))
-            let start = Date()
+            let start = workTime
             UVTools.unwrap(&project, faces)
-            let seconds = Date().timeIntervalSince(start)
+            let seconds = workTime - start
             expect(seconds < limit, "\(mesh.faces.count) caras, con costura \(isSeamed): \(seconds) s")
             expect(UVTools.flipped(project, faces).isEmpty && UVTools.overlapping(project, faces).isEmpty, "malla difícil, con costura \(isSeamed): no se dobla")
             expect(!isSeamed || UVTools.islands(project, faces).count == 1, "la costura da una sola pieza")
         }
     }
+
+    /// Segundos de trabajo del procesador en este proceso. A diferencia del reloj, no cuenta lo que se esperó
+    /// porque la Mac estaba ocupada con otra cosa.
+    private static var workTime: Double { Double(clock_gettime_nsec_np(CLOCK_PROCESS_CPUTIME_ID)) / 1e9 }
 }

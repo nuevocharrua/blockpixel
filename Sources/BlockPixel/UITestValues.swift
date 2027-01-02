@@ -1,5 +1,6 @@
 import AppKit
 import simd
+import SwiftUI
 
 /// El panel de la derecha con una arista, un vértice o una cara elegidos: muestra y cambia sus valores.
 extension UITest {
@@ -198,5 +199,65 @@ extension UITest {
             }
         }
         d.editor.space = .global
+    }
+
+    /// La opción de abrir los .bbmodel con BlockPixel, con un macOS de mentira.
+    static func defaultApp(_ renderer: Renderer) {
+        defer { DefaultApp.system = DefaultApp.simulated() }
+        func wait(_ on: Bool) -> Error? {
+            var answer: Error??
+            DefaultApp.set(on) { answer = .some($0) }
+            let limit = Date().addingTimeInterval(2)
+            while answer == nil, Date() < limit { RunLoop.main.run(until: Date().addingTimeInterval(0.01)) }
+            SelfTest.expect(answer != nil, "macOS responde")
+            return answer ?? nil
+        }
+        DefaultApp.system = DefaultApp.simulated()
+        SelfTest.expect(!DefaultApp.isActive && DefaultApp.canChange && DefaultApp.detail.contains("Blockbench"), "empieza en Blockbench y lo dice: \(DefaultApp.detail)")
+        SelfTest.expect(wait(true) == nil && DefaultApp.isActive && DefaultApp.canChange, "encenderlo lo pasa a BlockPixel")
+        SelfTest.expect(wait(false) == nil && !DefaultApp.isActive && DefaultApp.system.current()?.id == DefaultApp.blockbench, "apagarlo se lo devuelve a Blockbench")
+        DefaultApp.system = DefaultApp.simulated(installed: false)
+        SelfTest.expect(!DefaultApp.isActive && DefaultApp.canChange, "sin Blockbench se puede encender")
+        SelfTest.expect(wait(true) == nil && DefaultApp.isActive && !DefaultApp.canChange, "y no se ofrece apagarlo, porque no hay a quién devolvérselos")
+        DefaultApp.system = DefaultApp.simulated(fails: true)
+        SelfTest.expect(wait(true) != nil && !DefaultApp.isActive, "si macOS no lo permite, avisa y queda como estaba")
+        DefaultApp.system = DefaultApp.simulated(declines: true)
+        SelfTest.expect(wait(true) == nil && !DefaultApp.isActive, "si la persona dice que no, sigue como estaba")
+
+        // La fila, en una ventana de verdad.
+        DefaultApp.system = DefaultApp.simulated()
+        let window = NSWindow(contentViewController: NSHostingController(rootView: Form { DefaultAppRow() }.formStyle(.grouped).frame(width: 480, height: 120)))
+        (window.alphaValue, window.ignoresMouseEvents) = (0, true)
+        window.orderBack(nil)
+        RunLoop.main.run(until: Date().addingTimeInterval(0.2))
+        func find(_ view: NSView) -> NSSwitch? { (view as? NSSwitch) ?? view.subviews.lazy.compactMap(find).first }
+        if let toggle = window.contentView.flatMap(find) {
+            SelfTest.expect(toggle.state == .off && toggle.isEnabled, "el interruptor empieza apagado")
+            toggle.performClick(nil)
+            RunLoop.main.run(until: Date().addingTimeInterval(0.2))
+            SelfTest.expect(DefaultApp.isActive && toggle.state == .on, "y al tocarlo cambia")
+            DefaultApp.system = DefaultApp.simulated(declines: true)
+            NotificationCenter.default.post(name: NSApplication.didBecomeActiveNotification, object: nil)
+            RunLoop.main.run(until: Date().addingTimeInterval(0.2))
+            SelfTest.expect(toggle.state == .off, "si cambia por fuera, la fila se actualiza al volver")
+            toggle.performClick(nil)
+            RunLoop.main.run(until: Date().addingTimeInterval(0.3))
+            SelfTest.expect(toggle.state == .off && toggle.isEnabled, "y si se rechaza la pregunta, vuelve a apagado")
+        } else { SelfTest.expect(false, "la fila tiene un interruptor") }
+        window.orderOut(nil)
+
+        if let folder = ProcessInfo.processInfo.environment["BLOCKPIXEL_SHOTS"] {
+            DefaultApp.system = DefaultApp.simulated()
+            let settings = NSWindow(contentViewController: NSHostingController(rootView: SettingsWindow(tab: .settings).frame(width: 760, height: 460)))
+            settings.appearance = NSAppearance(named: .darkAqua)
+            settings.alphaValue = 0
+            settings.orderBack(nil)
+            RunLoop.main.run(until: Date().addingTimeInterval(0.6))
+            if let view = settings.contentView, let image = view.bitmapImageRepForCachingDisplay(in: view.bounds) {
+                view.cacheDisplay(in: view.bounds, to: image)
+                try? image.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: folder + "/ajustes-\(Language.current).png"))
+            }
+            settings.orderOut(nil)
+        }
     }
 }

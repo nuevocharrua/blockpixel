@@ -735,5 +735,12 @@
 	"Text": "文字",
 	"There is no copied image": "没有已复制的图像",
 	"There is nothing painted": "没有绘制任何内容",
-	"text": "文字"
+	"text": "文字",
+	"Double-clicking them in Finder now opens %0. macOS asks you to confirm the change.": "目前在访达中连按会用 %0 打开。macOS 会请你确认更改。",
+	"Double-clicking them in Finder opens them here. To change it, use Get Info in Finder.": "在访达中连按会在这里打开。若要更改，请使用访达中的“显示简介”。",
+	"Double-clicking them in Finder opens them here. Turn it off to go back to %0.": "在访达中连按会在这里打开。关闭后将恢复使用 %0。",
+	"No app opens them when double-clicked in Finder now.": "目前在访达中连按时没有 App 会打开它们。",
+	"Open .bbmodel files with BlockPixel": "用 BlockPixel 打开 .bbmodel 文件",
+	"macOS did not allow the change": "macOS 不允许此更改",
+	"macOS didn't change it. Try again and accept its question, or do it in Finder: select a .bbmodel, ⌘I, Open with, Change All.": "macOS 没有更改。请重试并接受询问，或在访达中操作：选择一个 .bbmodel，按 ⌘I，在“打开方式”中选择后点按“全部更改”。"
 }

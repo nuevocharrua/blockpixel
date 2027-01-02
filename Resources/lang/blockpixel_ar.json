@@ -721,5 +721,12 @@
 	"Text": "نص",
 	"There is no copied image": "لا توجد صورة منسوخة",
 	"There is nothing painted": "لا يوجد شيء مرسوم",
-	"text": "نص"
+	"text": "نص",
+	"Double-clicking them in Finder now opens %0. macOS asks you to confirm the change.": "النقر المزدوج في Finder يفتحها الآن باستخدام %0. سيطلب منك macOS تأكيد التغيير.",
+	"Double-clicking them in Finder opens them here. To change it, use Get Info in Finder.": "النقر المزدوج في Finder يفتحها هنا. للتغيير، استخدم «الحصول على معلومات» في Finder.",
+	"Double-clicking them in Finder opens them here. Turn it off to go back to %0.": "النقر المزدوج في Finder يفتحها هنا. أوقف الخيار للعودة إلى %0.",
+	"No app opens them when double-clicked in Finder now.": "لا يوجد الآن تطبيق يفتحها بالنقر المزدوج في Finder.",
+	"Open .bbmodel files with BlockPixel": "فتح ملفات ‎.bbmodel باستخدام BlockPixel",
+	"macOS did not allow the change": "لم يسمح macOS بالتغيير",
+	"macOS didn't change it. Try again and accept its question, or do it in Finder: select a .bbmodel, ⌘I, Open with, Change All.": "لم يغيّر macOS شيئًا. حاول مجددًا واقبل السؤال، أو افعل ذلك من Finder: حدد ملف ‎.bbmodel ثم ⌘I ثم «فتح باستخدام» ثم «تغيير الكل»."
 }

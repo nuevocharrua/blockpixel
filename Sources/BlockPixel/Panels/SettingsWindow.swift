@@ -41,6 +41,9 @@ private struct SettingsPage: View {
         return Settings.all.filter { (Settings.title($0) + Settings.detail($0) + $0.id).localizedCaseInsensitiveContains(query) }
     }
 
+    /// No es un ajuste guardado, pero se busca y se ve como los demás.
+    private var showsDefaultApp: Bool { query.isEmpty ? category == "general" : DefaultAppRow.title.localizedCaseInsensitiveContains(query) }
+
     var body: some View {
         HSplitView {
             VStack(alignment: .leading) {
@@ -55,6 +58,7 @@ private struct SettingsPage: View {
             }
             .frame(minWidth: 180, idealWidth: 190, maxWidth: 240)
             Form {
+                if showsDefaultApp { DefaultAppRow() }
                 ForEach(definitions, id: \.id) { definition in
                     VStack(alignment: .leading, spacing: 3) {
                         HStack {
@@ -89,6 +93,37 @@ private struct SettingsPage: View {
     private func load() {
         guard let data = FilePrompt.open() else { return }
         do { try Settings.shared.importData(data); refresh += 1 } catch { FileFlow.alert(tr("El archivo no es válido", "The file is not valid"), error.localizedDescription) }
+    }
+}
+
+/// Abrir los .bbmodel de Finder con BlockPixel.
+struct DefaultAppRow: View {
+    @State private var isOn = DefaultApp.isActive
+    @State private var detail = DefaultApp.detail
+    /// Mientras macOS espera la respuesta a su pregunta.
+    @State private var isWaiting = false
+
+    static var title: String { tr("Abrir los archivos .bbmodel con BlockPixel", "Open .bbmodel files with BlockPixel") }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            Toggle(DefaultAppRow.title, isOn: Binding(get: { isOn }, set: change)).disabled(isWaiting || !DefaultApp.canChange)
+            Text(detail).font(.caption).foregroundStyle(.secondary)
+        }
+        // También se puede cambiar desde Finder mientras esta ventana está abierta.
+        .onReceive(NotificationCenter.default.publisher(for: NSApplication.didBecomeActiveNotification)) { _ in if !isWaiting { refresh() } }
+    }
+
+    private func refresh() { (isOn, detail) = (DefaultApp.isActive, DefaultApp.detail) }
+
+    private func change(_ new: Bool) {
+        (isOn, isWaiting) = (new, true)
+        DefaultApp.set(new) { error in
+            isWaiting = false
+            refresh()
+            if error == nil, isOn != new { detail = DefaultApp.declined }
+            if let error { FileFlow.alert(tr("macOS no permitió el cambio", "macOS did not allow the change"), error.localizedDescription) }
+        }
     }
 }
 
